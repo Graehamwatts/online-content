@@ -797,5 +797,37 @@
     "data_source": "public_fallback",
     "run_id": "pcfs-cma-autobuild-weekly-2026-11-16",
     "gmail_message_id": "1a1e5a6ed562e172"
+  },
+  {
+    "client_name": "Jonathan & Lois Cobb",
+    "client_email": "lois_cobb@yahoo.com",
+    "due_date": "Tue, Dec 1, 2026",
+    "property_address": "830 Weeks Street, East Palo Alto, CA 94303",
+    "live_url": "https://graehamwatts.github.io/online-content/cma/CMA_830_Weeks_St.html",
+    "value_mid": 1100000,
+    "value_low": 930000,
+    "value_high": 1270000,
+    "median_psf": 1069,
+    "comps_used": 10,
+    "sent_at": "2026-11-30T18:40:21Z",
+    "data_source": "public_fallback",
+    "run_id": "pcfs-cma-autobuild-weekly-2026-11-30",
+    "gmail_message_id": "1a22dc1d5450ea90"
+  },
+  {
+    "client_name": "Farzana Kabir",
+    "client_email": "orpia.1337@gmail.com",
+    "due_date": "Fri, Dec 4, 2026",
+    "property_address": "521 West Rincon Avenue, Campbell, CA 95008",
+    "live_url": "https://graehamwatts.github.io/online-content/cma/CMA_521_W_Rincon_Ave.html",
+    "value_mid": 980000,
+    "value_low": 890000,
+    "value_high": 1050000,
+    "median_psf": 749,
+    "comps_used": 7,
+    "sent_at": "2026-11-30T18:40:21Z",
+    "data_source": "public_fallback",
+    "run_id": "pcfs-cma-autobuild-weekly-2026-11-30",
+    "gmail_message_id": "1a22dc1d85bff808"
   }
 ]
