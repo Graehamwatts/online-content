@@ -155,7 +155,39 @@
     border: 1.5px solid rgba(0,0,0,0.25);
   }
   .dot.team { background: var(--gold); }
-  .dot.subject { background: #c0392b; }
+  header .eyebrow { color: #edd296; }
+  .section-head { margin-bottom: 13px; }
+  header { padding-bottom: 56px; }
+  .section-head .count-pill { background: #f1e6ca; color: #634c17; }
+  .city-tools { display:flex; align-items:center; gap:12px; margin:0 0 14px; flex-wrap:wrap; }
+  .city-tools label { font-weight:700; color:var(--navy); }
+  #city { font:inherit; font-size:16px; border:1px solid #a89b81; border-radius:7px;
+          color:var(--ink); background:#fff; padding:10px 12px; max-width:100%; }
+  #city:focus-visible { outline: 3px solid var(--gold-dark); outline-offset:3px; }
+  .sale + .sale { border-top: 1px solid var(--border); margin-top: 9px; padding-top:9px; }
+  .legend { line-height:1.5; }
+  .stats-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .stats-note { max-width:840px; }
+  #map-regional { height:clamp(350px,57vh,540px); }
+  #map-wide { height:clamp(310px,48vh,470px); }
+  @media (max-width:640px) {
+    header { padding:26px 16px 49px; }
+    header h1 { font-size:25px; }
+    header p.sub { font-size:14px; }
+    .stats { padding:0 12px; }
+    .stats-grid { padding:13px 3px; gap:1px; }
+    .stat { padding:4px 1px; }
+    .stat .num { font-size:clamp(14px,4vw,19px); }
+    .stat .label { font-size:10px; letter-spacing:.02em; }
+    .stats-note { font-size:12px; }
+    main { margin:24px auto 30px; padding:0 14px; }
+    .section { margin-bottom:32px; }
+    .section-head h2 { font-size:20px; }
+    .city-tools { gap:8px; }
+    #city { flex:1; min-width:145px; }
+    .section-head .count-pill { font-size:12px; }
+    .leaflet-popup-content { max-width:200px; }
+  }
   .leaflet-popup-content {
     font-size: 13.5px;
     line-height: 1.5;
@@ -189,54 +221,47 @@
 <body>
 
 <header>
-  <div class="eyebrow">Sold Track Record</div>
-  <h1>The Boyenga Team</h1>
-  <p class="sub">Every recorded sold transaction in MLSListings tied to the Boyenga Team - Eric Boyenga, Janelle Boyenga, and Graeham Watts - mapped across the Silicon Valley footprint. Click any pin for address, sale price, and sale date.</p>
+  <div class="eyebrow">Sold track record</div>
+  <h1>Graeham Watts <span style="display:inline-block">&amp; The Boyenga Team</span></h1>
+  <p class="sub">Explore the homes we’ve helped people buy and sell. Choose a city or zoom in, then tap a gold pin for the address, sale price and closing date.</p>
 </header>
 
 <div class="stats">
   <div class="stats-grid">
-    <div class="stat"><div class="num">1587</div><div class="label">Total Sold Transactions</div></div>
-    <div class="stat"><div class="num">1587</div><div class="label">Pins Mapped</div></div>
-    <div class="stat"><div class="num">Feb 3, 2000</div><div class="label">Earliest Close Date</div></div>
-    <div class="stat"><div class="num">Aug 14, 2026</div><div class="label">Most Recent Close Date</div></div>
+    <div class="stat"><div class="num">1,587</div><div class="label">Sales mapped</div></div>
+    <div class="stat"><div class="num">Feb 3, 2000</div><div class="label">First sale shown</div></div>
+    <div class="stat"><div class="num">Aug 14, 2026</div><div class="label">Last sale shown</div></div>
   </div>
-  <p class="stats-note">Includes homes listed and sold by the team, and homes purchased by team-represented buyers. De-duplicated by MLS number across List Agent and Buyer's Agent searches for Eric Boyenga (DRE 01254725), Janelle Boyenga (DRE 01254724), Graeham Watts (DRE 01466876), and The Boyenga Team's team license (DRE 70010882).</p>
+  <p class="stats-note">This map shows a selection of our career sales recorded in MLSListings. Each MLS number is counted once.</p>
 </div>
 
 <main>
-
   <div class="section">
     <div class="section-head">
-      <h2>Wide View - Silicon Valley Footprint</h2>
-      <span class="count-pill">1587 pins mapped</span>
+      <h2>Explore by city</h2>
+      <span class="count-pill" id="city-count" aria-live="polite">1,587 sales</span>
     </div>
-    <p class="desc">South Bay, the Peninsula, and into the East Bay - the team's full working territory. Zoom or pan to explore; a handful of sales further afield (referral business outside the core footprint) are also plotted and reachable by zooming out.</p>
-    <div class="map-wrap"><div id="map-wide"></div></div>
-    <div class="legend">
-      <span><span class="dot team"></span>Boyenga Team</span>
+    <div class="city-tools">
+      <label for="city">City</label>
+      <select id="city"><option value="">All cities</option></select>
     </div>
+    <div class="map-wrap"><div id="map-regional" role="region" aria-label="Sales in your selected city"></div></div>
+    <div class="legend"><span><span class="dot team"></span>Some locations have more than one sale. Tap a pin to see them together.</span></div>
   </div>
-
   <div class="section">
     <div class="section-head">
-      <h2>Regional View - Mountain View to Saratoga</h2>
-      <span class="count-pill">1587 pins mapped</span>
+      <h2>All sales on one map</h2>
+      <span class="count-pill">1,587 sales</span>
     </div>
-    <p class="desc">A mid-level regional view spanning Mountain View, Los Altos, and Sunnyvale in the northwest, across Santa Clara and San Jose, down to Cupertino, Campbell, and Saratoga in the south. The red pin marks 3444 Kenyon Drive (95051) for reference; it is not a Boyenga Team sale. Pan or zoom to see sales outside this window.</p>
-    <div class="map-wrap"><div id="map-regional"></div></div>
-    <div class="legend">
-      <span><span class="dot team"></span>Boyenga Team</span>
-      <span><span class="dot subject"></span>3444 Kenyon Drive (client property, reference only)</span>
-    </div>
+    <p class="desc">See the full area covered by these transactions, including the Peninsula, Silicon Valley and communities farther afield.</p>
+    <div class="map-wrap"><div id="map-wide" role="region" aria-label="All mapped sales"></div></div>
   </div>
-
 </main>
 
 <footer>
   <div class="brandline">Powered by The Boyenga Team at Compass</div>
   <div class="dre">Graeham Watts, REALTOR &middot; DRE #01466876</div>
-  <div style="margin-top:10px; color:#8b93a8;">Source: MLSListings Matrix, Sold status. Searched by List Agent Lic # and Buyer's Agent Lic # for DRE 01466876 (Graeham Watts), DRE 01254724 (Janelle Boyenga), DRE 01254725 (Eric Boyenga), and DRE 70010882 (The Boyenga Team license), plus a Listing Agent Last Name "Boyenga" catch-all, merged and de-duplicated by MLS #. Data compiled and geocoded for informational purposes; deemed reliable but not guaranteed.</div>
+  <div style="margin-top:10px; color:#ced6e2;">Sales data from MLSListings Matrix, Sold status. Searched by List Agent Lic # and Buyer's Agent Lic # for DRE 01466876 (Graeham Watts), DRE 01254724 (Janelle Boyenga), DRE 01254725 (Eric Boyenga), and DRE 70010882 (The Boyenga Team license), plus a Listing Agent Last Name "Boyenga" catch-all, merged and de-duplicated by MLS #. Data compiled and geocoded for informational purposes; deemed reliable but not guaranteed.</div>
 </footer>
 
 <script>
@@ -1830,29 +1855,28 @@ const ALL_LISTINGS = [
   {lat:37.2992897, lon:-121.7748858, addr:"2829 BUENA KNOLL Court", city:"San Jose", price:"$345,000", date:"Jan 25, 2011", mls:"ML81045195"},
 ];
 
-const SUBJECT_PROPERTY = {lat: 37.334408, lon: -121.991415, addr: "3444 Kenyon Drive", city: "Santa Clara"};
-
 function popupHtml(item) {
-  return '<div class="popup-addr">' + item.addr + '</div>' +
+  return '<div class="sale"><div class="popup-addr">' + item.addr + '</div>' +
          '<div class="popup-row">' + item.city + ', CA</div>' +
          '<div class="popup-row popup-price">' + item.price + '</div>' +
-         '<div class="popup-row">Sold ' + item.date + '</div>';
+         '<div class="popup-row">Sold ' + item.date + '</div></div>';
 }
 
 function addMarkers(map, list) {
-  const group = [];
+  const locations = new Map();
   list.forEach(function(item) {
-    const marker = L.circleMarker([item.lat, item.lon], {
-      radius: 7,
-      fillColor: '#b8912f',
-      color: '#ffffff',
-      weight: 1.5,
-      fillOpacity: 0.9
-    }).bindPopup(popupHtml(item));
-    marker.addTo(map);
-    group.push(marker);
+    const key = item.lat + ',' + item.lon;
+    if (!locations.has(key)) locations.set(key, []);
+    locations.get(key).push(item);
   });
-  return group;
+  const group = L.layerGroup();
+  locations.forEach(function(sales) {
+    const item = sales[0];
+    L.circleMarker([item.lat, item.lon], {
+      radius: 7, fillColor: '#b8912f', color: '#ffffff', weight: 1.5, fillOpacity: 0.9
+    }).bindPopup(sales.slice().reverse().map(popupHtml).join(''), {maxHeight:215, maxWidth:240}).addTo(group);
+  });
+  return group.addTo(map);
 }
 
 // Wide map
@@ -1867,23 +1891,30 @@ mapWide.fitBounds(wideBounds, {padding: [20, 20]});
 mapWide.on('focus', function() { mapWide.scrollWheelZoom.enable(); });
 mapWide.on('blur', function() { mapWide.scrollWheelZoom.disable(); });
 
-// Regional map (fixed mid-zoom extent: Mountain View/Los Altos/Sunnyvale NW to Cupertino/Campbell/Saratoga S)
+// The first view is a regional crop. Selecting a city fits its recorded sales.
 const mapRegional = L.map('map-regional', { scrollWheelZoom: false });
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19,
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 }).addTo(mapRegional);
-addMarkers(mapRegional, ALL_LISTINGS);
-const subjectMarker = L.circleMarker([SUBJECT_PROPERTY.lat, SUBJECT_PROPERTY.lon], {
-  radius: 9,
-  fillColor: '#c0392b',
-  color: '#ffffff',
-  weight: 2,
-  fillOpacity: 0.95
-}).bindPopup('<div class="popup-addr">3444 Kenyon Drive</div><div class="popup-row">Santa Clara, CA 95051</div><div class="popup-row">Client property - reference only</div>');
-subjectMarker.addTo(mapRegional);
-const regionalBounds = L.latLngBounds([[37.23, -122.14], [37.43, -121.8]]);
-mapRegional.fitBounds(regionalBounds, {padding: [10, 10]});
+const cityPicker = document.getElementById('city');
+const cityCount = document.getElementById('city-count');
+const cities = Array.from(new Set(ALL_LISTINGS.map(function(item) { return item.city; }))).sort();
+cities.forEach(function(city) { cityPicker.add(new Option(city, city)); });
+let regionalMarkers;
+function displayCity() {
+  const city = cityPicker.value;
+  const results = city ? ALL_LISTINGS.filter(function(item) { return item.city === city; }) : ALL_LISTINGS;
+  if (regionalMarkers) mapRegional.removeLayer(regionalMarkers);
+  mapRegional.closePopup();
+  regionalMarkers = addMarkers(mapRegional, results);
+  const bounds = city ? L.latLngBounds(results.map(function(i) { return [i.lat, i.lon]; }))
+                      : L.latLngBounds([[37.19, -122.36], [37.63, -121.77]]);
+  mapRegional.fitBounds(bounds, {padding:[15,15], maxZoom:15, animate:false});
+  cityCount.textContent = results.length.toLocaleString('en-US') + (results.length === 1 ? ' sale' : ' sales');
+}
+cityPicker.addEventListener('change', displayCity);
+displayCity();
 mapRegional.on('focus', function() { mapRegional.scrollWheelZoom.enable(); });
 mapRegional.on('blur', function() { mapRegional.scrollWheelZoom.disable(); });
 </script>
