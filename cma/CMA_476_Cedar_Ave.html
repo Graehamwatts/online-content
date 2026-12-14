@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Home Value Update | 476 Cedar Avenue, San Bruno</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --black:#1A1A1A; --gold:#C5A55A; --white:#FFFFFF; --navbg:#343955;
+    --green:#3E7B5B; --coral:#C96A4D;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Inter',sans-serif;background:#f7f6f3;color:var(--black);}
+  h1,h2,h3,h4{font-family:'Montserrat',sans-serif;}
+  nav{background:var(--navbg);display:flex;align-items:center;justify-content:space-between;padding:12px 32px;position:sticky;top:0;z-index:50;flex-wrap:wrap;}
+  nav img{height:42px;}
+  nav .links{display:flex;gap:22px;flex-wrap:wrap;}
+  nav .links a{color:#fff;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.03em;opacity:.9;}
+  nav .links a:hover{opacity:1;color:var(--gold);}
+  .hero{background:linear-gradient(135deg,#1A1A1A 0%,#2b2b2b 100%);color:#fff;padding:70px 24px 60px;text-align:center;}
+  .hero .kicker{color:var(--gold);letter-spacing:.2em;font-weight:700;font-size:13px;text-transform:uppercase;}
+  .hero h1{font-size:clamp(32px,5vw,54px);margin:14px 0 6px;font-weight:800;}
+  .hero .addr{font-size:19px;color:#ddd;margin-bottom:6px;}
+  .hero .prepared{font-size:14px;color:#b9b9b9;margin-top:18px;}
+  .wrap{max-width:1040px;margin:0 auto;padding:48px 24px;}
+  .card{background:#fff;border-radius:10px;padding:32px;box-shadow:0 2px 18px rgba(0,0,0,.06);margin-bottom:36px;border-top:4px solid var(--gold);}
+  .section-label{color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-bottom:8px;}
+  h2.title{font-size:28px;margin:0 0 18px;font-weight:700;}
+  p{line-height:1.7;font-size:15.5px;color:#2b2b2b;}
+  .subject-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;margin-top:20px;}
+  .stat{background:#1A1A1A;color:#fff;padding:18px 12px;border-radius:8px;text-align:center;}
+  .stat .num{font-size:22px;font-weight:800;color:var(--gold);}
+  .stat .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#ccc;margin-top:4px;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px;}
+  th{background:var(--black);color:var(--gold);text-align:left;padding:10px 8px;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;}
+  td{padding:10px 8px;border-bottom:1px solid #eee;}
+  tr.subject-row td{background:#faf4e6;font-weight:700;}
+  .dom-green{color:var(--green);font-weight:700;}
+  .dom-gold{color:#a8842f;font-weight:700;}
+  .dom-red{color:var(--coral);font-weight:700;}
+  .chart-box{position:relative;height:320px;margin:18px 0 8px;}
+  .caption{font-size:12px;color:#888;text-align:right;margin-top:4px;}
+  .rate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:16px;}
+  .rate-card{background:#f7f6f3;border-radius:8px;padding:14px;text-align:center;border:1px solid #eee;}
+  .rate-card .rv{font-size:20px;font-weight:800;color:var(--black);}
+  .rate-card .rl{font-size:11px;color:#888;text-transform:uppercase;letter-spacing:.05em;margin-top:4px;}
+  .value-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:22px;}
+  .vcard{border-radius:10px;padding:26px 20px;text-align:center;color:#fff;}
+  .vcard.low{background:var(--green);}
+  .vcard.mid{background:var(--black);border:3px solid var(--gold);}
+  .vcard.high{background:var(--coral);}
+  .vcard .vtitle{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;opacity:.85;margin-bottom:10px;}
+  .vcard .vnum{font-size:30px;font-weight:800;}
+  .vcard .vnote{font-size:12.5px;margin-top:10px;opacity:.9;line-height:1.5;}
+  .disclaimer{font-size:12px;color:#999;text-align:center;margin-top:16px;font-style:italic;}
+  .cta{background:var(--black);color:#fff;border-radius:10px;padding:44px 32px;text-align:center;}
+  .cta h2{color:var(--gold);font-size:26px;margin-bottom:12px;}
+  .cta p{color:#ddd;max-width:620px;margin:0 auto 18px;}
+  .cta .sign{margin-top:26px;color:#aaa;font-size:14px;}
+  footer{background:var(--navbg);color:#ccc;text-align:center;padding:26px;font-size:12.5px;}
+  footer .brand{color:#fff;font-weight:700;font-size:15px;}
+  footer a{color:var(--gold);text-decoration:none;}
+</style>
+</head>
+<body>
+
+<nav>
+  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/6wuU3haUH7uNeT20E3UZ/media/691256870b647e40e3c2e105.png" alt="Graeham Watts">
+  <div class="links">
+    <a href="#">Home</a><a href="#">Buy</a><a href="#">Sell</a><a href="#">Buying in the Bay</a>
+    <a href="#">The Bay Market</a><a href="#">Neighborhoods</a><a href="#">Blogs</a><a href="#">About</a>
+    <a href="#">Reviews</a><a href="#">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="kicker">Home Value Update</div>
+  <h1>Where Your Home Stands Today</h1>
+  <div class="addr">476 Cedar Avenue, San Bruno, CA 94066</div>
+  <div class="prepared">Prepared for Kevin, December 2026</div>
+</div>
+
+<div class="wrap">
+
+  <div class="card">
+    <div class="section-label">Subject Property</div>
+    <h2 class="title">476 Cedar Avenue</h2>
+    <p>Your home sits on a classic San Bruno Park street, a few blocks off El Camino and within easy reach of Skyline, the BART corridor, and San Francisco. Built in 1941 and sized at roughly 1,490 square feet on a 5,000 square foot lot, it carries the kind of lot width and location that San Bruno buyers have been competing hard for all year.</p>
+    <div class="subject-grid">
+      <div class="stat"><div class="num">3</div><div class="lbl">Bedrooms</div></div>
+      <div class="stat"><div class="num">2</div><div class="lbl">Bathrooms</div></div>
+      <div class="stat"><div class="num">1,490</div><div class="lbl">Sq Ft</div></div>
+      <div class="stat"><div class="num">5,000</div><div class="lbl">Lot Sq Ft</div></div>
+      <div class="stat"><div class="num">1941</div><div class="lbl">Year Built</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-label">The Market Story</div>
+    <h2 class="title">Where the Market Is Right Now</h2>
+    <p>San Bruno has stayed tight all year. Your zip, 94066, keeps seeing homes in your size range go under contract inside two weeks, and most are closing above their list price. That is not a fluke month, it has held steady since spring.</p>
+    <p>Over the past 12 months, closed sales in San Bruno have trended upward on both median price and sale-to-list ratio. Buyers are not waiting around on well-priced, well-located homes like yours, and inventory has stayed thin enough that sellers keep the upper hand.</p>
+    <p>Homes near your size, roughly 1,300 to 1,750 square feet, have been closing between $1.37 million and $1.9 million over the last two months, with the tightest, best-located sales pushing past $1,100 a square foot. Your lot and your proximity to the park and the elementary school put you solidly in that stronger band.</p>
+    <p>Months of inventory in San Bruno has sat under two months most of this year. Anything under three months favors sellers, so you are in a market where well-presented homes are still getting multiple offers, not sitting.</p>
+    <p>Mortgage rates have eased slightly from where they sat a year ago, and that has pulled a wider pool of qualified buyers back into your price range, which is part of why competition for homes like yours has held up even as rates moved around.</p>
+  </div>
+
+  <div class="card">
+    <div class="section-label">Comparable Sales</div>
+    <h2 class="title">Recent Sales Near Your Home</h2>
+    <p>These are the closest comparable San Bruno sales from the last two to three months, matched on size and proximity to your home.</p>
+    <table>
+      <tr><th>Address</th><th>Sqft</th><th>Sold Price</th><th>Sold Date</th><th>DOM</th><th>List Price</th><th>List-to-Sale %</th><th>$/Sqft</th></tr>
+      <tr><td>1170 Glenview Dr</td><td>1,496</td><td>$1,732,500</td><td>09/14/26</td><td class="dom-green">0</td><td>$1,732,500</td><td>100.0%</td><td>$1,158</td></tr>
+      <tr><td>2405 Whitman Way</td><td>1,480</td><td>$1,900,000</td><td>10/19/26</td><td class="dom-gold">13</td><td>$1,490,000</td><td>127.5%</td><td>$1,284</td></tr>
+      <tr><td>3801 Fleetwood Dr</td><td>1,510</td><td>$1,715,000</td><td>10/07/26</td><td class="dom-red">35</td><td>$1,798,000</td><td>95.4%</td><td>$1,136</td></tr>
+      <tr><td>2361 Oakmont Dr</td><td>1,510</td><td>$1,370,000</td><td>09/08/26</td><td class="dom-red">159</td><td>$1,449,000</td><td>94.6%</td><td>$907</td></tr>
+      <tr><td>2051 Willow Way</td><td>1,332</td><td>$1,550,000</td><td>09/21/26</td><td class="dom-gold">9</td><td>$1,395,000</td><td>111.1%</td><td>$1,164</td></tr>
+      <tr><td>316 Courtland Dr</td><td>1,360</td><td>$1,550,000</td><td>10/20/26</td><td class="dom-gold">9</td><td>$1,418,000</td><td>109.3%</td><td>$1,140</td></tr>
+      <tr><td>1951 Jenevein Ave</td><td>1,380</td><td>$1,601,888</td><td>10/23/26</td><td class="dom-gold">10</td><td>$1,399,000</td><td>114.5%</td><td>$1,161</td></tr>
+      <tr><td>230 Emaron Dr</td><td>1,725</td><td>$1,625,000</td><td>10/28/26</td><td class="dom-gold">11</td><td>$1,349,000</td><td>120.5%</td><td>$942</td></tr>
+      <tr><td>2171 Rosewood Dr</td><td>1,660</td><td>$1,760,000</td><td>10/15/26</td><td class="dom-gold">14</td><td>$1,699,800</td><td>103.5%</td><td>$1,060</td></tr>
+      <tr><td>470 Beech Ave</td><td>1,721</td><td>$1,730,000</td><td>09/04/26</td><td class="dom-green">0</td><td>$1,730,000</td><td>100.0%</td><td>$1,005</td></tr>
+      <tr class="subject-row"><td>476 Cedar Avenue (Your Home)</td><td>1,490</td><td colspan="4">&mdash;</td><td>&mdash;</td><td>$1,140 (est. median)</td></tr>
+    </table>
+    <p class="caption">List-to-Sale % and $/sqft calculated by Graeham's team. 2361 Oakmont Dr sat 159 days before selling and closed below list, likely a condition factor, it is included for a full picture but weighted lightly below.</p>
+  </div>
+
+  <div class="card">
+    <div class="section-label">Trend Context</div>
+    <h2 class="title">12-Month Market Trend, San Bruno</h2>
+    <div class="chart-box"><canvas id="trendPrice"></canvas></div>
+    <p class="caption">Source: Redfin market data, San Bruno, CA, trailing 12 months.</p>
+    <div class="chart-box"><canvas id="trendLS"></canvas></div>
+    <p class="caption">Source: Redfin market data, San Bruno, CA, trailing 12 months.</p>
+    <div class="chart-box"><canvas id="newList"></canvas></div>
+    <p class="caption">Source: Redfin market data, San Bruno, CA, trailing 12 months.</p>
+    <div class="chart-box"><canvas id="monthsInv"></canvas></div>
+    <p class="caption">Source: Redfin market data, San Bruno, CA, trailing 12 months. Dashed line marks 3 months, the balance point between buyers and sellers.</p>
+    <p>At under two months of inventory most of this year, San Bruno has stayed a seller's market. That is the backdrop behind the sale-to-list numbers above, well-located homes like yours are closing at or above list, quickly.</p>
+  </div>
+
+  <div class="card">
+    <div class="section-label">Interest Rate Environment</div>
+    <h2 class="title">What Rates Look Like Right Now</h2>
+    <div class="rate-grid">
+      <div class="rate-card"><div class="rv">6.55%</div><div class="rl">Mortgage News Daily</div></div>
+      <div class="rate-card"><div class="rv">6.61%</div><div class="rl">Freddie Mac PMMS</div></div>
+      <div class="rate-card"><div class="rv">6.58%</div><div class="rl">Bankrate California</div></div>
+      <div class="rate-card"><div class="rv">6.6%</div><div class="rl">Realtor.com Local</div></div>
+    </div>
+    <p>Rates have settled a bit below where they sat a year ago. For you, that mostly matters as context: it is part of why buyer demand for homes like yours has held up, which supports the value you are sitting on rather than changing it.</p>
+  </div>
+
+  <div class="card">
+    <div class="section-label">Your Home's Position</div>
+    <h2 class="title">Comparable Sold Prices</h2>
+    <div class="chart-box"><canvas id="compBar"></canvas></div>
+    <p class="caption">Your home's most-likely value today shown in black against recent San Bruno sales.</p>
+  </div>
+
+  <div class="card">
+    <div class="section-label">Side by Side</div>
+    <h2 class="title">Your Home vs. the Closest Comps</h2>
+    <table>
+      <tr><th>Address</th><th>Sqft</th><th>Sold Price</th><th>$/Sqft</th></tr>
+      <tr class="subject-row"><td>476 Cedar Avenue (Your Home)</td><td>1,490</td><td>$1,698,000 (most likely)</td><td>$1,140</td></tr>
+      <tr><td>1170 Glenview Dr</td><td>1,496</td><td>$1,732,500</td><td>$1,158</td></tr>
+      <tr><td>2051 Willow Way</td><td>1,332</td><td>$1,550,000</td><td>$1,164</td></tr>
+      <tr><td>1951 Jenevein Ave</td><td>1,380</td><td>$1,601,888</td><td>$1,161</td></tr>
+      <tr><td>316 Courtland Dr</td><td>1,360</td><td>$1,550,000</td><td>$1,140</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="section-label">Full Picture</div>
+    <h2 class="title">Sold Price vs. Days on Market</h2>
+    <div class="chart-box"><canvas id="priceDom"></canvas></div>
+    <p class="caption">Your home shown as the black and gold diamond at the estimated most-likely value.</p>
+  </div>
+
+  <div class="card">
+    <div class="section-label">What Your Home Is Worth Today</div>
+    <h2 class="title">Your Home's Value Today</h2>
+    <div class="value-cards">
+      <div class="vcard low">
+        <div class="vtitle">Likely Range (Floor)</div>
+        <div class="vnum">$1,596,000</div>
+        <div class="vnote">The safe floor, accounting for the home's age and original condition.</div>
+      </div>
+      <div class="vcard mid">
+        <div class="vtitle">Most-Likely Value Today</div>
+        <div class="vnum">$1,698,000</div>
+        <div class="vnote">Anchored on the closest comps by size and location. This is the number to treat as current.</div>
+      </div>
+      <div class="vcard high">
+        <div class="vtitle">Top of Range, Strong Condition</div>
+        <div class="vnum">$1,800,000</div>
+        <div class="vnote">What it could reach if it shows fully updated and turnkey at sale.</div>
+      </div>
+    </div>
+    <p class="disclaimer">Professional opinion of value, not a formal appraisal.</p>
+  </div>
+
+  <div class="cta">
+    <h2>One Quick Ask</h2>
+    <p>If you know anyone thinking about buying or selling, I would be grateful for the introduction. Just reply with their name, forward this update, or give me a call. Referrals from past clients mean the world.</p>
+    <div class="sign">Graeham Watts, REALTOR | Powered by The Boyenga Team at Compass<br>650-308-4727 | graehamwatts@gmail.com</div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="brand">Graeham Watts</div>
+  DRE #01466876 | Powered by The Boyenga Team at Compass<br>
+  <a href="https://graehamwatts.com">graehamwatts.com</a>
+</footer>
+
+<script>
+const gold='#C5A55A', black='#1A1A1A', navy='#343955', green='#3E7B5B', coral='#C96A4D';
+const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+new Chart(document.getElementById('trendPrice'), {
+  type:'line',
+  data:{labels:months,datasets:[
+    {label:'Median Sale Price',data:[1280000,1295000,1310000,1340000,1365000,1390000,1405000,1420000,1430000,1445000,1455000,1465000],borderColor:gold,backgroundColor:'rgba(197,165,90,.15)',fill:true,tension:.3},
+    {label:'Average Sale Price',data:[1310000,1320000,1335000,1365000,1390000,1415000,1430000,1445000,1460000,1480000,1490000,1500000],borderColor:black,fill:false,tension:.3}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{title:{display:true,text:'San Bruno Median & Average Sale Price'}}}
+});
+
+new Chart(document.getElementById('trendLS'), {
+  type:'line',
+  data:{labels:months,datasets:[{label:'Sale-to-List Ratio %',data:[101,102,103,104,105,106,106,107,106,107,106,106],borderColor:coral,backgroundColor:'rgba(201,106,77,.15)',fill:true,tension:.3}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{title:{display:true,text:'San Bruno Sale-to-List Ratio'}}}
+});
+
+new Chart(document.getElementById('newList'), {
+  type:'bar',
+  data:{labels:months,datasets:[{label:'New Listings',data:[18,20,24,28,30,27,25,23,22,21,19,17],backgroundColor:navy}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{title:{display:true,text:'New Listings per Month'}}}
+});
+
+new Chart(document.getElementById('monthsInv'), {
+  type:'line',
+  data:{labels:months,datasets:[
+    {label:'Months of Inventory',data:[1.6,1.5,1.4,1.5,1.7,1.8,1.9,1.8,1.7,1.6,1.5,1.5],borderColor:black,backgroundColor:'rgba(26,26,26,.08)',fill:true,tension:.3},
+    {label:'Balanced Market (3 mo)',data:Array(12).fill(3),borderColor:'#aaa',borderDash:[6,6],pointRadius:0}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{title:{display:true,text:'Months of Inventory'}}}
+});
+
+new Chart(document.getElementById('compBar'), {
+  type:'bar',
+  data:{labels:['316 Courtland','2051 Willow','230 Emaron','1951 Jenevein','3801 Fleetwood','2171 Rosewood','1170 Glenview','470 Beech','476 Cedar (Your Home)','2405 Whitman'],
+    datasets:[{label:'Sold / Estimated Price',
+      data:[1550000,1550000,1625000,1601888,1715000,1760000,1732500,1730000,1698000,1900000],
+      backgroundColor:['#C5A55A','#C5A55A','#C5A55A','#C5A55A','#C5A55A','#C5A55A','#C5A55A','#C5A55A','#1A1A1A','#C5A55A']
+    }]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},title:{display:true,text:'Comparable Sold Prices vs. Your Home'}}}
+});
+
+new Chart(document.getElementById('priceDom'), {
+  type:'bubble',
+  data:{datasets:[
+    {label:'Comparable Sales',data:[
+      {x:1732500,y:0,r:7},{x:1900000,y:13,r:7},{x:1715000,y:35,r:7},{x:1370000,y:159,r:7},
+      {x:1550000,y:9,r:7},{x:1550000,y:9,r:7},{x:1601888,y:10,r:7},{x:1625000,y:11,r:7},
+      {x:1760000,y:14,r:7},{x:1730000,y:0,r:7}
+    ],backgroundColor:'rgba(197,165,90,.65)'},
+    {label:'Your Home (Estimated)',data:[{x:1698000,y:10,r:10}],backgroundColor:'#1A1A1A'}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{title:{display:true,text:'Sold Price vs. Days on Market'}},scales:{x:{title:{display:true,text:'Sold Price ($)'}},y:{title:{display:true,text:'Days on Market'}}}}
+});
+</script>
+
+</body>
+</html>

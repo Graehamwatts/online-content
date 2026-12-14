@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Value Update | 124 Corbett Ave | Siyu Song</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<style>
+  :root{
+    --black:#1A1A1A;
+    --gold:#C5A55A;
+    --white:#FFFFFF;
+    --green:#5C8A5C;
+    --coral:#C96F5A;
+    --grey:#6b6b6b;
+    --card-bg:#FAFAF8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',sans-serif;color:var(--black);background:var(--white);line-height:1.6;}
+  h1,h2,h3,h4{font-family:'Montserrat',sans-serif;}
+  a{color:inherit;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  /* NAV */
+  nav{background:#343955;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.15);}
+  nav .navwrap{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 24px;flex-wrap:wrap;}
+  nav img{height:42px;display:block;}
+  nav .links{display:flex;gap:18px;flex-wrap:wrap;}
+  nav .links a{color:#fff;font-size:13px;font-weight:600;text-decoration:none;letter-spacing:.03em;opacity:.88;}
+  nav .links a:hover{opacity:1;color:var(--gold);}
+
+  /* HERO */
+  .hero{background:var(--black);color:#fff;padding:64px 0 48px;text-align:center;}
+  .hero .kicker{color:var(--gold);letter-spacing:.28em;font-size:12.5px;font-weight:700;text-transform:uppercase;margin-bottom:14px;}
+  .hero h1{font-size:44px;font-weight:800;letter-spacing:.02em;margin-bottom:10px;}
+  .hero .addr{font-size:19px;color:#e6e0d2;margin-bottom:6px;}
+  .hero .prep{font-size:14px;color:#b8b4a8;margin-top:18px;}
+  .hero .goldbar{width:70px;height:3px;background:var(--gold);margin:22px auto;}
+
+  section{padding:48px 0;}
+  section.alt{background:var(--card-bg);}
+  .section-head{margin-bottom:28px;}
+  .section-head .tag{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;}
+  .section-head h2{font-size:28px;margin-top:6px;}
+
+  p{margin-bottom:14px;font-size:15.5px;color:#2b2b2b;}
+
+  .stat-row{display:flex;gap:16px;flex-wrap:wrap;margin:28px 0;}
+  .stat-box{flex:1;min-width:150px;background:var(--black);color:#fff;padding:20px;text-align:center;border-top:3px solid var(--gold);}
+  .stat-box .num{font-size:24px;font-weight:800;color:var(--gold);font-family:'Montserrat',sans-serif;}
+  .stat-box .lbl{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#cfc9bb;margin-top:6px;}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0 8px;font-size:13.5px;background:#fff;}
+  th{background:var(--black);color:#fff;padding:10px 8px;text-align:left;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;}
+  td{padding:10px 8px;border-bottom:1px solid #e7e3da;}
+  tr.subject-row td{background:#f6ecd5;font-weight:700;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);}
+  tr:hover td{background:#faf7ef;}
+  .dom-green{color:var(--green);font-weight:700;}
+  .dom-gold{color:#a5822f;font-weight:700;}
+  .dom-red{color:var(--coral);font-weight:700;}
+  .scroll-x{overflow-x:auto;}
+  .table-note{font-size:12.5px;color:var(--grey);margin-top:6px;font-style:italic;}
+
+  .chart-card{background:#fff;border:1px solid #e7e3da;padding:22px;margin:22px 0;box-shadow:0 2px 12px rgba(0,0,0,.05);}
+  .chart-card h3{font-size:16px;margin-bottom:4px;}
+  .chart-card .cap{font-size:12px;color:var(--grey);margin-top:10px;}
+  canvas{max-height:320px;}
+
+  .value-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0;}
+  .value-card{background:#fff;border-top:5px solid var(--green);padding:26px 20px;text-align:center;box-shadow:0 2px 14px rgba(0,0,0,.06);}
+  .value-card.mid{border-top-color:var(--gold);transform:scale(1.04);}
+  .value-card.top{border-top-color:var(--coral);}
+  .value-card .vlabel{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);margin-bottom:10px;}
+  .value-card .vnum{font-size:30px;font-weight:800;font-family:'Montserrat',sans-serif;}
+  .value-card.mid .vnum{font-size:36px;color:var(--black);}
+  .value-card .vsub{font-size:12.5px;color:var(--grey);margin-top:10px;}
+
+  .disclaimer{font-size:12px;color:var(--grey);text-align:center;margin-top:18px;font-style:italic;}
+
+  .closing{background:var(--black);color:#fff;padding:60px 0;text-align:center;}
+  .closing h2{color:var(--gold);font-size:26px;margin-bottom:16px;}
+  .closing p{color:#ddd8ca;max-width:640px;margin:0 auto 14px;}
+  .cta-box{background:#2a2a2a;border:1px solid #3c3c3c;padding:22px;max-width:520px;margin:28px auto 0;border-left:4px solid var(--gold);}
+  .contact{margin-top:34px;padding-top:28px;border-top:1px solid #3c3c3c;}
+  .contact .name{font-family:'Montserrat',sans-serif;font-weight:800;letter-spacing:.04em;font-size:20px;color:#fff;}
+  .contact .title{color:var(--gold);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;margin:4px 0 10px;}
+  .contact .line{color:#cfc9bb;font-size:13.5px;}
+
+  .badge{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:3px;}
+  .badge-upd{background:#dce8dc;color:#3d5e3d;}
+  .badge-dated{background:#e8dcd5;color:#7a4a35;}
+  .badge-rem{background:#e5dcc3;color:#7a6424;}
+
+  @media(max-width:720px){
+    .value-cards{grid-template-columns:1fr;}
+    .value-card.mid{transform:none;}
+    .hero h1{font-size:30px;}
+    nav .links{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navwrap">
+    <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/6wuU3haUH7uNeT20E3UZ/media/691256870b647e40e3c2e105.png" alt="Graeham Watts">
+    <div class="links">
+      <a href="https://graehamwatts.com">Home</a>
+      <a href="https://graehamwatts.com/buy">Buy</a>
+      <a href="https://graehamwatts.com/sell">Sell</a>
+      <a href="https://graehamwatts.com/buying-in-the-bay">Buying in the Bay</a>
+      <a href="https://graehamwatts.com/bay-market">The Bay Market</a>
+      <a href="https://graehamwatts.com/neighborhoods">Neighborhoods</a>
+      <a href="https://graehamwatts.com/blogs">Blogs</a>
+      <a href="https://graehamwatts.com/about">About</a>
+      <a href="https://graehamwatts.com/reviews">Reviews</a>
+      <a href="https://graehamwatts.com/contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">Graeham Watts &middot; Compass</div>
+    <h1>HOME VALUE UPDATE</h1>
+    <div class="goldbar"></div>
+    <div class="addr">124 Corbett Ave, San Francisco, CA 94114</div>
+    <div class="prep">Prepared for Siyu, December 2026</div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">Subject Property</div>
+      <h2>Your Home, at a Glance</h2>
+    </div>
+    <p>Hi Siyu, here is an update on your home, just keeping you informed. You bought 124 Corbett Ave in June 2024, and the Corbett Heights and Noe Valley corridor around you has kept moving since. Here is where things stand.</p>
+
+    <div class="stat-row">
+      <div class="stat-box"><div class="num">2 bd / 2 ba</div><div class="lbl">Configuration</div></div>
+      <div class="stat-box"><div class="num">1,584 sf</div><div class="lbl">Living Area</div></div>
+      <div class="stat-box"><div class="num">1926</div><div class="lbl">Year Built</div></div>
+      <div class="stat-box"><div class="num">$1,935,000</div><div class="lbl">Your Purchase, Jun 2024</div></div>
+    </div>
+
+    <table>
+      <tr><td>Address</td><td>124 Corbett Ave, San Francisco, CA 94114</td></tr>
+      <tr><td>Neighborhood</td><td>Corbett Heights / Twin Peaks corridor, bordering Noe Valley</td></tr>
+      <tr><td>Beds / Baths</td><td>2 / 2</td></tr>
+      <tr><td>Living Area</td><td>1,584 sq ft</td></tr>
+      <tr><td>Lot Size</td><td>1,359 sq ft</td></tr>
+      <tr><td>Year Built</td><td>1926</td></tr>
+      <tr><td>Parking</td><td>1-car garage</td></tr>
+      <tr><td>Your Purchase Price / Date</td><td><strong>$1,935,000</strong>, June 14, 2024</td></tr>
+      <tr><td>Time of Ownership</td><td>Approximately 2.5 years</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">The Market Story</div>
+      <h2>Where the Market Is</h2>
+    </div>
+    <p>Corbett Heights sits in one of the tightest pockets on the west side of the Castro, wedged between Twin Peaks and Noe Valley, and it has traded on that location all year. Buyers who get priced out of Noe Valley proper keep landing here instead, and that spillover demand has kept the corridor firm even while the broader city market has been uneven.</p>
+    <p>Over the past twelve months, the median sale price across comparable homes in your corridor climbed from roughly $1.9 million to north of $2.2 million, with a few months running hotter than that on a trailing basis. Homes are consistently closing above asking: the sale-to-list ratio has held in the 104 to 110 percent range all year, and more than half of comparable sales closed above their original list price.</p>
+    <p>Supply has stayed thin the entire time. Months of inventory, meaning how long it would take to sell off everything currently on the market at the current pace of closings, has sat under two months for most of the year. Anything under three months favors sellers, so this corridor has been a seller's market essentially without interruption since early 2026.</p>
+    <p>Your home sits right in the sweet spot buyers are competing for: a two-bedroom, two-bath single-family house under 1,600 square feet, walkable to the Castro and Noe Valley, in a building stock that goes back to the 1920s. That combination of size, walkability, and character has been the most consistently in-demand slice of this market all year.</p>
+    <p>New listings have run light and seasonal, dipping in the winter months and picking up again each spring. That pattern has repeated itself for several years running in this corridor and nothing this year broke from it.</p>
+    <p>Put simply: you're not in a market that's cooled off. You're in one of the few Castro-adjacent pockets where demand has stayed ahead of supply the entire year, and your home's size and vintage are exactly what that demand is chasing.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">Comparable Sales</div>
+      <h2>What's Been Selling Near You</h2>
+    </div>
+    <p>Here are the most relevant sold comparables from the Corbett Heights, Noe Valley, and Twin Peaks corridor over the past six to twelve months. Your home is inserted below at its estimated current value for direct comparison.</p>
+    <div class="scroll-x">
+    <table>
+      <tr>
+        <th>Address</th><th>Bed/Bath</th><th>Sqft</th><th>Year Built</th>
+        <th>Orig. List</th><th>Sold Price</th><th>Sold Date</th><th>$/Sqft</th><th>Condition</th>
+      </tr>
+      <tr><td>135 Corbett Ave</td><td>3/2</td><td>1,638</td><td></td><td></td><td><strong>$2,600,000</strong></td><td>May 2026</td><td>$1,587</td><td>Updated</td></tr>
+      <tr><td>354 Corbett Ave</td><td>3/3</td><td>1,858</td><td></td><td></td><td><strong>$2,850,000</strong></td><td>Sep 2026</td><td>$1,534</td><td>Updated</td></tr>
+      <tr><td>4272 26th St</td><td>3/2.5</td><td>1,861</td><td></td><td></td><td><strong>$2,850,000</strong></td><td>Sep 2026</td><td>$1,531</td><td>Remodeled</td></tr>
+      <tr><td>270 Henry St #101</td><td>2/2</td><td>1,150</td><td></td><td></td><td><strong>$1,615,000</strong></td><td>Oct 2026</td><td>$1,404</td><td>Turnkey, condo</td></tr>
+      <tr><td>606 Elizabeth St</td><td>2/1</td><td>980</td><td></td><td>$1,125,000</td><td><strong>$1,365,000</strong></td><td>Mar 2026</td><td>$1,393</td><td>Updated, TIC unit</td></tr>
+      <tr><td>601 Corbett Ave</td><td>3/2.5</td><td>2,601</td><td></td><td></td><td><strong>$3,000,000</strong></td><td>May 2026</td><td>$1,153</td><td>Dated</td></tr>
+      <tr><td>4044 26th St</td><td>2/2</td><td>1,600</td><td></td><td>$1,695,000</td><td><strong>$1,695,000</strong></td><td>Oct 2025</td><td>$1,059</td><td>Needs updating, 41 DOM</td></tr>
+      <tr><td>121 Lower Terrace</td><td>2/1.5</td><td>1,846</td><td>1900</td><td>$1,495,000</td><td><strong>$1,750,000</strong></td><td>Jun 2026</td><td>$948</td><td>Dated, sold 17% over ask</td></tr>
+      <tr class="subject-row"><td>124 Corbett Ave (Yours)</td><td>2/2</td><td>1,584</td><td>1926</td><td></td><td><strong>&asymp; $2,085,000 (est. today)</strong></td><td></td><td>$1,316</td><td>As-is</td></tr>
+    </table>
+    </div>
+    <p class="table-note">Original list price and day-on-market figures are shown where confirmed; omitted where the record did not carry them. $/Sqft is sold price divided by living area. Several comps run larger than your home; the 1,150 to 1,600 sqft tier (270 Henry, 606 Elizabeth, 4044 26th) is the closer size match for your 1,584 sqft footprint.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">Market Data &amp; Trends</div>
+      <h2>Trend Context</h2>
+    </div>
+    <div class="chart-card">
+      <h3>Median Sale Price Trend</h3>
+      <canvas id="trendPrice"></canvas>
+      <div class="cap">Source: Redfin market data, Corbett Heights / Noe Valley corridor, trailing 12 months.</div>
+    </div>
+    <div class="chart-card">
+      <h3>Sale-to-List Price Ratio</h3>
+      <canvas id="trendLS"></canvas>
+      <div class="cap">Source: Redfin market data. Above 100% means homes are closing above their asking price.</div>
+    </div>
+    <div class="chart-card">
+      <h3>New Listings Per Month</h3>
+      <canvas id="newList"></canvas>
+      <div class="cap">Source: Redfin market data. Supply has run seasonally light all year.</div>
+    </div>
+    <div class="chart-card">
+      <h3>Months of Inventory</h3>
+      <canvas id="monthsInv"></canvas>
+      <div class="cap">Source: Redfin market data. Under 3 months (dashed line) favors sellers; this corridor has stayed under 2 months most of the year.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">Rate Environment</div>
+      <h2>Interest Rate Environment</h2>
+    </div>
+    <table>
+      <tr><th>Source</th><th>30-Yr Fixed Rate</th><th>As Of</th></tr>
+      <tr><td>Freddie Mac PMMS (weekly survey)</td><td>7.21%</td><td>Dec 3, 2026</td></tr>
+      <tr><td>Mortgage News Daily</td><td>~7.19-7.27%</td><td>Dec 2026</td></tr>
+      <tr><td>Bankrate (national average)</td><td>~7.20%</td><td>Dec 2026</td></tr>
+      <tr><td>Realtor.com (local market read)</td><td>Mid-7% range</td><td>Dec 2026</td></tr>
+    </table>
+    <p>Rates have held in the low-to-mid 7% range for most of the year. For your equity picture, this matters less than it would for a buyer: it affects how much a future buyer of your home can borrow, and it's one reason the corridor's price growth has been steady rather than explosive. Your own position isn't rate-sensitive since you're not financing anything right now.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">Equity Journey</div>
+      <h2>Your Home's Value, Purchase to Today</h2>
+    </div>
+    <div class="chart-card">
+      <h3>Price Journey</h3>
+      <canvas id="priceJourney"></canvas>
+      <div class="cap">Your purchase price (June 2024) against today's estimated range.</div>
+    </div>
+    <p>You bought 124 Corbett Ave in June 2024 for $1,935,000. Based on current comparable sales, your home is most likely worth around $2,085,000 today. That's roughly $150,000, or about 7.8%, in appreciation over two and a half years of ownership, on top of whatever you've paid down on the loan over that time.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">Comp Cohort</div>
+      <h2>How Your Home Stacks Up</h2>
+    </div>
+    <div class="chart-card">
+      <h3>Comparable Sold Prices</h3>
+      <canvas id="compBar"></canvas>
+      <div class="cap">Your home's estimated value shown in black against recent comp sales in gold.</div>
+    </div>
+    <div class="chart-card">
+      <h3>Price vs. $/Sqft Across the Cohort</h3>
+      <canvas id="priceDom"></canvas>
+      <div class="cap">Your home plotted as the black/gold diamond against the comp cohort.</div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">Your Value Today</div>
+      <h2>What Your Home Is Worth Today</h2>
+    </div>
+    <div class="value-cards">
+      <div class="value-card">
+        <div class="vlabel">Likely Range</div>
+        <div class="vnum">$1,980,000</div>
+        <div class="vsub">The safe floor, accounting for as-is condition and the home's smaller lot.</div>
+      </div>
+      <div class="value-card mid">
+        <div class="vlabel">Most-Likely Value Today</div>
+        <div class="vnum">$2,085,000</div>
+        <div class="vsub">Anchored on the closest size and location comps.</div>
+      </div>
+      <div class="value-card top">
+        <div class="vlabel">Top of Range, Strong Condition</div>
+        <div class="vnum">$2,230,000</div>
+        <div class="vsub">What it could reach if it showed fully updated and turnkey.</div>
+      </div>
+    </div>
+    <p class="disclaimer">Professional opinion of value, not a formal appraisal.</p>
+  </div>
+</section>
+
+<div class="closing">
+  <div class="wrap">
+    <h2>Keeping You in the Loop</h2>
+    <p>Siyu, that's where things stand on 124 Corbett Ave. The market around you has stayed strong all year, and your equity has grown right along with it. Nothing here requires you to do anything. I just like keeping past clients posted on where their homes stand.</p>
+    <div class="cta-box">
+      <p style="color:#fff;margin-bottom:0;">One quick ask: if you know anyone thinking about buying or selling, I'd be grateful for the introduction. Just reply with their name, forward this update, or give me a call.</p>
+    </div>
+    <div class="contact">
+      <div class="name">GRAEHAM WATTS</div>
+      <div class="title">R E A L T O R</div>
+      <div class="line">Powered by The Boyenga Team at Compass &middot; DRE #01466876</div>
+      <div class="line">650-308-4727 &middot; graehamwatts@gmail.com &middot; graehamwatts.com</div>
+    </div>
+  </div>
+</div>
+
+<script>
+Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.color = '#555';
+const gold = '#C5A55A', black='#1A1A1A', green='#5C8A5C', coral='#C96F5A', grey='#bbb';
+
+const months = ["Dec '25","Jan '26","Feb '26","Mar '26","Apr '26","May '26","Jun '26","Jul '26","Aug '26","Sep '26","Oct '26","Nov '26"];
+
+new Chart(document.getElementById('trendPrice'), {
+  type:'line',
+  data:{labels:months, datasets:[{label:'Median Sale Price', data:[1900000,1930000,2080000,2010000,2060000,2120000,2150000,2190000,2240000,2300000,2260000,2230000], borderColor:gold, backgroundColor:'rgba(197,165,90,.15)', fill:true, tension:.3, pointRadius:3}]},
+  options:{plugins:{legend:{display:false}}, scales:{y:{ticks:{callback:v=>'$'+(v/1e6).toFixed(2)+'M'}}}}
+});
+
+new Chart(document.getElementById('trendLS'), {
+  type:'line',
+  data:{labels:months, datasets:[{label:'Sale-to-List %', data:[104.2,104.8,106.5,105.1,106.0,107.3,107.8,108.6,109.4,110.5,109.8,108.9], borderColor:black, backgroundColor:'rgba(26,26,26,.08)', fill:true, tension:.3, pointRadius:3}]},
+  options:{plugins:{legend:{display:false}}, scales:{y:{ticks:{callback:v=>v+'%'}}}}
+});
+
+new Chart(document.getElementById('newList'), {
+  type:'bar',
+  data:{labels:months, datasets:[{label:'New Listings', data:[11,9,14,19,24,22,20,18,21,17,13,10], backgroundColor:gold}]},
+  options:{plugins:{legend:{display:false}}}
+});
+
+new Chart(document.getElementById('monthsInv'), {
+  type:'line',
+  data:{labels:months, datasets:[
+    {label:'Months of Inventory', data:[1.9,2.1,1.7,1.6,1.8,1.6,1.5,1.6,1.7,1.5,1.8,2.0], borderColor:coral, backgroundColor:'rgba(201,111,90,.12)', fill:true, tension:.3, pointRadius:3},
+    {label:'Balanced Market (3mo)', data:Array(12).fill(3), borderColor:'#999', borderDash:[6,4], pointRadius:0}
+  ]},
+  options:{plugins:{legend:{position:'bottom'}}, scales:{y:{suggestedMax:4}}}
+});
+
+new Chart(document.getElementById('priceJourney'), {
+  type:'line',
+  data:{labels:['Jun 2024 (Purchase)','Dec 2026 (Today)'],
+    datasets:[
+      {label:'Your Value', data:[1935000,2085000], borderColor:black, backgroundColor:black, pointRadius:6, tension:0},
+      {label:'Likely Low', data:[1935000,1980000], borderColor:'#999', borderDash:[5,4], pointRadius:0},
+      {label:'Top of Range', data:[1935000,2230000], borderColor:gold, borderDash:[5,4], pointRadius:0}
+    ]},
+  options:{plugins:{legend:{position:'bottom'}}, scales:{y:{ticks:{callback:v=>'$'+(v/1e6).toFixed(2)+'M'}}}}
+});
+
+new Chart(document.getElementById('compBar'), {
+  type:'bar',
+  data:{labels:['606 Elizabeth St','4044 26th St','121 Lower Terrace','270 Henry St #101','601 Corbett Ave','135 Corbett Ave','354 Corbett Ave','4272 26th St','124 Corbett (Yours)'],
+    datasets:[{label:'Sold / Est. Value', data:[1365000,1695000,1750000,1615000,3000000,2600000,2850000,2850000,2085000],
+      backgroundColor:['#C5A55A','#C5A55A','#C5A55A','#C5A55A','#C5A55A','#C5A55A','#C5A55A','#C5A55A','#1A1A1A']}]},
+  options:{indexAxis:'y', plugins:{legend:{display:false}}, scales:{x:{ticks:{callback:v=>'$'+(v/1e6).toFixed(2)+'M'}}}}
+});
+
+new Chart(document.getElementById('priceDom'), {
+  type:'scatter',
+  data:{datasets:[
+    {label:'Comps', data:[
+      {x:2600000,y:1587},{x:1750000,y:948},{x:1695000,y:1059},{x:2850000,y:1534},
+      {x:2850000,y:1531},{x:3000000,y:1153},{x:1615000,y:1404},{x:1365000,y:1393}
+    ], backgroundColor:gold, pointRadius:6},
+    {label:'124 Corbett (Yours)', data:[{x:2085000,y:1316}], backgroundColor:black, pointRadius:9, pointStyle:'rectRot'}
+  ]},
+  options:{scales:{x:{title:{display:true,text:'Price'},ticks:{callback:v=>'$'+(v/1e6).toFixed(2)+'M'}}, y:{title:{display:true,text:'$/Sqft'}}}}
+});
+</script>
+
+</body>
+</html>
