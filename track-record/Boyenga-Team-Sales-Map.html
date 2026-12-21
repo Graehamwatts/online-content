@@ -228,18 +228,18 @@
 
 <div class="stats">
   <div class="stats-grid">
-    <div class="stat"><div class="num">1,587</div><div class="label">Sales mapped</div></div>
+    <div class="stat"><div class="num">2,450+</div><div class="label">Team transactions</div></div>
     <div class="stat"><div class="num">Feb 3, 2000</div><div class="label">First sale shown</div></div>
     <div class="stat"><div class="num">Aug 14, 2026</div><div class="label">Last sale shown</div></div>
   </div>
-  <p class="stats-note">This map shows a selection of our career sales recorded in MLSListings. Each MLS number is counted once.</p>
+  <p class="stats-note">The map shows a selection of the Boyenga Team’s 2,450+ transactions. Each MLS number appears once.</p>
 </div>
 
 <main>
   <div class="section">
     <div class="section-head">
       <h2>Explore by city</h2>
-      <span class="count-pill" id="city-count" aria-live="polite">1,587 sales</span>
+      <span class="count-pill" id="city-count" aria-live="polite">67 cities</span>
     </div>
     <div class="city-tools">
       <label for="city">City</label>
@@ -250,8 +250,8 @@
   </div>
   <div class="section">
     <div class="section-head">
-      <h2>All sales on one map</h2>
-      <span class="count-pill">1,587 sales</span>
+      <h2>All mapped sales</h2>
+      <span class="count-pill">MLSListings</span>
     </div>
     <p class="desc">See the full area covered by these transactions, including the Peninsula, Silicon Valley and communities farther afield.</p>
     <div class="map-wrap"><div id="map-wide" role="region" aria-label="All mapped sales"></div></div>
@@ -1911,7 +1911,9 @@ function displayCity() {
   const bounds = city ? L.latLngBounds(results.map(function(i) { return [i.lat, i.lon]; }))
                       : L.latLngBounds([[37.19, -122.36], [37.63, -121.77]]);
   mapRegional.fitBounds(bounds, {padding:[15,15], maxZoom:15, animate:false});
-  cityCount.textContent = results.length.toLocaleString('en-US') + (results.length === 1 ? ' sale' : ' sales');
+  cityCount.textContent = city
+    ? results.length.toLocaleString('en-US') + (results.length === 1 ? ' sale' : ' sales')
+    : cities.length + ' cities';
 }
 cityPicker.addEventListener('change', displayCity);
 displayCity();
